@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>劉思彤 Liu Ssu-Tung | 個人履歷表</title>
+    <meta name="description" content="劉思彤（亞洲大學 經營管理學系）個人履歷表與專案作品集：數據分析、數位行銷與企業永續策略。">
+    
+    <!-- Google Fonts: Noto Sans TC & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            50: '#F8FAFC',
+                            900: '#0F172A',
+                        },
+                        brand: {
+                            DEFAULT: '#2563EB', // 沉穩靛藍點綴色
+                            dark: '#1D4ED8',
+                            muted: '#475569',
+                            soft: '#EFF6FF',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* 自訂平滑微動效與細節 */
+        body {
+            background-color: #F8FAFC;
+            color: #0F172A;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .card-hover {
+            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.08);
+            border-color: #CBD5E1;
+        }
+
+        /* 彈窗動畫 */
+        .modal-backdrop {
+            transition: opacity 0.2s ease;
+        }
+        .modal-content {
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+        }
+
+        /* 列印 / 另存 PDF 專屬 A4 排版優化 */
+        @media print {
+            @page {
+                size: A4;
+                margin: 12mm 14mm;
+            }
+            body {
+                background-color: #FFFFFF !important;
+                color: #0F172A !important;
+                font-size: 10pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .print-break-inside-avoid {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .print-shadow-none {
+                box-shadow: none !important;
+                border-color: #E2E8F0 !important;
+            }
+            section {
+                padding-top: 1.25rem !important;
+                padding-bottom: 1.25rem !important;
+            }
+            #hero {
+                padding-top: 0.5rem !important;
+                padding-bottom: 1.5rem !important;
+            }
+            .card-hover:hover {
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-blue-100 selection:text-blue-900">
+
+    <!-- 1. 頂部導覽列 (Navigation) -->
+    <header class="no-print sticky top-0 z-40 w-full bg-[#F8FAFC]/90 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- 姓名 / Logo -->
+            <a href="#hero" class="flex items-center gap-2.5 group">
+                <div class="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-sm tracking-tight group-hover:bg-brand transition-colors">
+                    SL
+                </div>
+                <div class="flex flex-col leading-tight">
+                    <span class="font-bold text-slate-900 text-sm sm:text-base">劉思彤</span>
+                    <span class="text-[11px] text-slate-500 hidden sm:block">Liu Ssu-Tung</span>
+                </div>
+            </a>
+
+            <!-- 桌機版導覽連結 -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+                <a href="#about" class="hover:text-brand transition-colors">關於我</a>
+                <a href="#projects" class="hover:text-brand transition-colors">專案經歷</a>
+                <a href="#skills" class="hover:text-brand transition-colors">專業技能</a>
+                <a href="#contact" class="hover:text-brand transition-colors">聯絡方式</a>
+            </nav>
+
+            <!-- 右側操作區：一鍵列印 PDF 按鈕 + 手機版選單鈕 -->
+            <div class="flex items-center gap-2">
+                <button onclick="window.print()" 
+                        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 text-white text-xs sm:text-sm font-medium hover:bg-brand transition-colors shadow-sm cursor-pointer">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span>列印 / 另存 PDF</span>
+                </button>
+                <button id="mobile-menu-btn" 
+                        class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-200/70 transition-colors" 
+                        aria-label="開啟選單">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 手機版下拉導覽選單 -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 shadow-lg">
+            <a href="#about" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-brand">關於我</a>
+            <a href="#projects" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-brand">專案經歷</a>
+            <a href="#skills" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-brand">專業技能</a>
+            <a href="#contact" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-brand">聯絡方式</a>
+        </div>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="flex-1">
+
+        <!-- 2. Hero 首屏區 -->
+        <section id="hero" class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-14 md:pt-20 md:pb-20">
+            <div class="flex flex-col-reverse md:flex-row items-start md:items-center justify-between gap-10">
+                
+                <!-- 左側個人定位與簡介 -->
+                <div class="flex-1 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-brand text-xs font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-brand"></span>
+                        <span>Open to Opportunities · 實習 / 專案合作</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-900">
+                            劉思彤 <span class="text-lg sm:text-2xl font-normal text-slate-500 ml-1">Liu Ssu-Tung</span>
+                        </h1>
+                        <p class="text-base sm:text-lg font-medium text-slate-600">
+                            亞洲大學 經營管理學系 <span class="mx-1.5 text-slate-300">|</span> 數據分析 × 數位行銷 × 永續經營
+                        </p>
+                    </div>
+
+                    <p class="text-slate-600 leading-relaxed max-w-2xl text-sm sm:text-base">
+                        具備數據分析思維、數位行銷基礎與企業永續視角的經營管理學系學生。擅長將複雜的商業與財務數據轉化為清晰洞察，並樂於運用 AI 工具與現代化數位流程提升分析效率與獨立思考深度。
+                    </p>
+
+                    <!-- 列印時顯示的聯絡資訊列 -->
+                    <div class="hidden print-only text-xs text-slate-600 pt-1 space-x-3">
+                        <span>Email: your.email@example.com</span>
+                        <span>•</span>
+                        <span>GitHub: github.com/your-username</span>
+                        <span>•</span>
+                        <span>電話: 09XX-XXX-XXX</span>
+                    </div>
+
+                    <!-- 行動呼籲按鈕 -->
+                    <div class="no-print flex flex-wrap items-center gap-3 pt-2">
+                        <a href="#projects" 
+                           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand text-white text-sm font-medium hover:bg-brand-dark transition-colors shadow-sm">
+                            <i data-lucide="briefcase" class="w-4 h-4"></i>
+                            <span>查看專案經歷</span>
+                        </a>
+                        <a href="#contact" 
+                           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-slate-700 border border-slate-200 text-sm font-medium hover:border-slate-300 hover:bg-slate-50 transition-colors">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                            <span>聯絡我</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 右側個人頭像佔位區塊 -->
+                <div class="shrink-0">
+                    <!-- 可在此替換個人照片：將下方佔位 <div> 換成 <img src="你的照片路徑.jpg" alt="劉思彤" class="w-full h-full object-cover"> -->
+                    <div class="relative w-32 h-32 sm:w-40 sm:h-40 md:w-44 md:h-44 rounded-2xl bg-gradient-to-br from-slate-100 to-blue-50 border border-slate-200 shadow-sm flex flex-col items-center justify-center overflow-hidden">
+                        <i data-lucide="user" class="w-14 h-14 text-slate-400 stroke-[1.5]"></i>
+                        <span class="no-print mt-2 text-[11px] font-medium text-slate-400 px-2 text-center">可在此替換個人照片</span>
+                        <!-- 裝飾用角落點 -->
+                        <div class="absolute -bottom-3 -right-3 w-12 h-12 rounded-full bg-blue-100/60"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 分隔線 -->
+        <div class="max-w-5xl mx-auto px-4 sm:px-6"><hr class="border-slate-200/80"></div>
+
+        <!-- 3. 關於我與核心優勢 (About) -->
+        <section id="about" class="max-w-5xl mx-auto px-4 sm:px-6 py-14 md:py-16">
+            <div class="flex items-center gap-2.5 mb-8">
+                <i data-lucide="sparkles" class="w-5 h-5 text-brand"></i>
+                <h2 class="text-2xl font-bold text-slate-900 tracking-tight">關於我與核心優勢</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- 左側：三大核心特質 (佔兩欄) -->
+                <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/90 print-shadow-none print-break-inside-avoid">
+                        <div class="w-10 h-10 rounded-xl bg-blue-50 text-brand flex items-center justify-center mb-3.5">
+                            <i data-lucide="layers" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-sm mb-2">邏輯拆解與結構化分析</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            善於將模糊的商業問題拆解為可執行的架構，從數據與財務指標中梳理關鍵脈絡，提出有依據的觀點。
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/90 print-shadow-none print-break-inside-avoid">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-3.5">
+                            <i data-lucide="globe" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-sm mb-2">跨領域商業視野</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            結合經營管理、數位行銷、電子商務與 ESG 永續思維，能同時從品牌成長與企業責任角度思考策略。
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/90 print-shadow-none print-break-inside-avoid">
+                        <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center mb-3.5">
+                            <i data-lucide="cpu" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-sm mb-2">數位工具與 AI 協作</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            樂於導入 Power BI、試算表與 AI 輔助研究工具，加速資料整理與簡報架構產出，將時間專注於深度思考。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 右側：學歷資訊卡片 -->
+                <div class="p-6 rounded-2xl bg-white border border-slate-200/90 flex flex-col justify-between print-shadow-none print-break-inside-avoid">
+                    <div>
+                        <div class="flex items-center gap-2 text-xs font-semibold text-brand uppercase tracking-wider mb-3">
+                            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                            <span>Education / 學歷背景</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">亞洲大學</h3>
+                        <p class="text-sm font-medium text-slate-700 mt-0.5">經營管理學系（主修經營管理）</p>
+                        <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                            修習財務管理、行銷管理、電子商務、統計分析、ESG 永續發展與數據視覺化相關課程。
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                        <span>在學中 / 預計畢業年份可修改</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-medium">Asia Univ.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 分隔線 -->
+        <div class="max-w-5xl mx-auto px-4 sm:px-6"><hr class="border-slate-200/80"></div>
+
+        <!-- 4. 代表專案與學習經歷 (Projects / Portfolio) -->
+        <section id="projects" class="max-w-5xl mx-auto px-4 sm:px-6 py-14 md:py-16">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="folder-kanban" class="w-5 h-5 text-brand"></i>
+                    <h2 class="text-2xl font-bold text-slate-900 tracking-tight">代表專案與學習經歷</h2>
+                </div>
+                <p class="no-print text-xs sm:text-sm text-slate-500">點擊卡片可查看專案詳細架構與分析重點</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                
+                <!-- 專案卡片 1 -->
+                <article onclick="openModal('proj-1')" class="group cursor-pointer p-6 rounded-2xl bg-white border border-slate-200/90 flex flex-col justify-between card-hover print-shadow-none print-break-inside-avoid">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-blue-50 text-brand text-[11px] font-semibold">數位行銷規劃</span>
+                            <i data-lucide="arrow-up-right" class="no-print w-4 h-4 text-slate-400 group-hover:text-brand group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900 mb-2 group-hover:text-brand transition-colors">自媒體行銷與網路變現藍圖</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            規劃內容定位、流量漏斗與多元變現策略，從受眾洞察出發，產出結構化的完整執行藍圖。
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-1.5">
+                        <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px]">內容定位</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px]">流量漏斗</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px]">變現模式</span>
+                    </div>
+                </article>
+
+                <!-- 專案卡片 2 -->
+                <article onclick="openModal('proj-2')" class="group cursor-pointer p-6 rounded-2xl bg-white border border-slate-200/90 flex flex-col justify-between card-hover print-shadow-none print-break-inside-avoid">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-semibold">電商與商業模式</span>
+                            <i data-lucide="arrow-up-right" class="no-print w-4 h-4 text-slate-400 group-hover:text-brand group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900 mb-2 group-hover:text-brand transition-colors">IKEA Buy Back & Resale 循環經濟電商分析</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            探討家具回購與再售的服務流程、商業模式與營運價值，剖析零售巨頭如何兼顧永續與顧客留存。
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-1.5">
+                        <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px]">循環經濟</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px]">服務流程</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px]">營運價值</span>
+                    </div>
+                </article>
+
+                <!-- 專案卡片 3 -->
+                <article onclick="openModal('proj-3')" class="group cursor-pointer p-6 rounded-2xl bg-white border border-slate-200/90 flex flex-col justify-between card-hover print-shadow-none print-break-inside-avoid">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-teal-50 text-teal-700 text-[11px] font-semibold">ESG 永續研究</span>
+                            <i data-lucide="arrow-up-right" class="no-print w-4 h-4 text-slate-400 group-hover:text-brand group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900 mb-2 group-hover:text-brand transition-colors">元太科技（E Ink）2024 永續策略研究</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            分析供應鏈管理、客戶關係與 ESG 策略和財務績效之連結，評估企業永續轉型的長期競爭優勢。
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-1.5">
+                        <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px]">ESG 策略</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px]">供應鏈管理</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px]">財務績效</span>
+                    </div>
+                </article>
+
+                <!-- 專案卡片 4 -->
+                <article onclick="openModal('proj-4')" class="group cursor-pointer p-6 rounded-2xl bg-white border border-slate-200/90 flex flex-col justify-between card-hover print-shadow-none print-break-inside-avoid">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-semibold">數據分析實作</span>
+                            <i data-lucide="arrow-up-right" class="no-print w-4 h-4 text-slate-400 group-hover:text-brand group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900 mb-2 group-hover:text-brand transition-colors">財務報表與數據視覺化實作</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            進行綜合損益表比較分析，並運用 Power BI Desktop 完成年度收入數據分組、排序與視覺化儀表板設計。
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-1.5">
+                        <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px]">Power BI</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px]">損益表分析</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px]">儀表板設計</span>
+                    </div>
+                </article>
+
+                <!-- 專案卡片 5 -->
+                <article onclick="openModal('proj-5')" class="group cursor-pointer p-6 rounded-2xl bg-white border border-slate-200/90 flex flex-col justify-between card-hover print-shadow-none print-break-inside-avoid md:col-span-2 lg:col-span-2">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 text-[11px] font-semibold">閱讀反思與社會觀察</span>
+                            <i data-lucide="arrow-up-right" class="no-print w-4 h-4 text-slate-400 group-hover:text-brand group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900 mb-2 group-hover:text-brand transition-colors">行為經濟學與社會觀察（閱讀與影評）</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            結合《蘋果橘子經濟學》閱讀反思與動畫電影《動物方城市 2》影評，剖析資訊不對稱、誘因機制，以及人際溝通與社會刻板印象對決策的影響。
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-1.5">
+                        <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px]">行為經濟學</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px]">溝通剖析</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px]">獨立思考</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 分隔線 -->
+        <div class="max-w-5xl mx-auto px-4 sm:px-6"><hr class="border-slate-200/80"></div>
+
+        <!-- 5. 專業技能 (Skills) -->
+        <section id="skills" class="max-w-5xl mx-auto px-4 sm:px-6 py-14 md:py-16">
+            <div class="flex items-center gap-2.5 mb-8">
+                <i data-lucide="award" class="w-5 h-5 text-brand"></i>
+                <h2 class="text-2xl font-bold text-slate-900 tracking-tight">專業技能</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- 技能分類 1 -->
+                <div class="p-6 rounded-2xl bg-white border border-slate-200/90 print-shadow-none print-break-inside-avoid">
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="p-2 rounded-lg bg-slate-100 text-slate-700">
+                            <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-sm">商業與分析</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-slate-700 text-xs font-medium">經營管理</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-slate-700 text-xs font-medium">財務報表分析</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-slate-700 text-xs font-medium">商業模式分析</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-slate-700 text-xs font-medium">ESG 與永續策略</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-slate-700 text-xs font-medium">統計分析</span>
+                    </div>
+                </div>
+
+                <!-- 技能分類 2 -->
+                <div class="p-6 rounded-2xl bg-white border border-slate-200/90 print-shadow-none print-break-inside-avoid">
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="p-2 rounded-lg bg-blue-50 text-brand">
+                            <i data-lucide="megaphone" class="w-4 h-4"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-sm">數位行銷與電商</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-slate-700 text-xs font-medium">Google Ads 展示型廣告</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-slate-700 text-xs font-medium">回應式廣告 / 自動化出價</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-slate-700 text-xs font-medium">受眾鎖定與效能規劃</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-slate-700 text-xs font-medium">電子商務營運</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-slate-700 text-xs font-medium">自媒體變現規劃</span>
+                    </div>
+                </div>
+
+                <!-- 技能分類 3 -->
+                <div class="p-6 rounded-2xl bg-white border border-slate-200/90 print-shadow-none print-break-inside-avoid">
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="p-2 rounded-lg bg-indigo-50 text-indigo-600">
+                            <i data-lucide="wrench" class="w-4 h-4"></i>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-sm">數據與生產力工具</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-slate-700 text-xs font-medium">Power BI Desktop</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-slate-700 text-xs font-medium">資料分組與排序視覺化</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-slate-700 text-xs font-medium">Excel / 試算表</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-slate-700 text-xs font-medium">AI 輔助研究</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-slate-700 text-xs font-medium">簡報架構設計</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 分隔線 -->
+        <div class="max-w-5xl mx-auto px-4 sm:px-6"><hr class="border-slate-200/80"></div>
+
+        <!-- 6. 聯絡方式 (Contact) -->
+        <section id="contact" class="max-w-5xl mx-auto px-4 sm:px-6 py-14 md:py-16 no-print">
+            <div class="flex items-center gap-2.5 mb-3">
+                <i data-lucide="send" class="w-5 h-5 text-brand"></i>
+                <h2 class="text-2xl font-bold text-slate-900 tracking-tight">聯絡方式</h2>
+            </div>
+            <p class="text-sm text-slate-600 mb-8 max-w-xl">
+                歡迎針對實習機會、商業競賽、專案合作或學習交流與我聯繫。
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <!-- Email 卡片 (附一鍵複製功能) -->
+                <!-- 可在此替換 Email：修改下方 data-email 或文字內容 -->
+                <div class="p-5 rounded-2xl bg-white border border-slate-200/90 flex flex-col justify-between gap-4">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-blue-50 text-brand flex items-center justify-center shrink-0">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="text-xs font-medium text-slate-500">Email</div>
+                                <div id="email-text" class="text-sm font-semibold text-slate-900 truncate">your.email@example.com</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="copyEmail()" 
+                            class="w-full py-2 px-3 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700 inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span id="copy-btn-label">一鍵複製 Email</span>
+                    </button>
+                </div>
+
+                <!-- GitHub 連結卡片 -->
+                <!-- 可在此替換 GitHub 連結：修改 href 網址 -->
+                <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer"
+                   class="group p-5 rounded-2xl bg-white border border-slate-200/90 flex flex-col justify-between gap-4 hover:border-slate-300 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center shrink-0 group-hover:bg-slate-900 group-hover:text-white transition-colors">
+                            <i data-lucide="github" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-xs font-medium text-slate-500">GitHub</div>
+                            <div class="text-sm font-semibold text-slate-900 truncate">github.com/your-username</div>
+                        </div>
+                    </div>
+                    <div class="text-xs font-medium text-brand inline-flex items-center gap-1">
+                        <span>前往個人頁面</span>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                    </div>
+                </a>
+
+                <!-- LinkedIn 連結卡片 -->
+                <!-- 可在此替換 LinkedIn 連結：修改 href 網址 -->
+                <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer"
+                   class="group p-5 rounded-2xl bg-white border border-slate-200/90 flex flex-col justify-between gap-4 hover:border-slate-300 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center shrink-0 group-hover:bg-sky-700 group-hover:text-white transition-colors">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-xs font-medium text-slate-500">LinkedIn</div>
+                            <div class="text-sm font-semibold text-slate-900 truncate">linkedin.com/in/your-profile</div>
+                        </div>
+                    </div>
+                    <div class="text-xs font-medium text-brand inline-flex items-center gap-1">
+                        <span>檢視專業檔案</span>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 (Footer) -->
+    <footer class="border-t border-slate-200/80 bg-white/60 py-6 no-print">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <p>© 2026 劉思彤 (Liu Ssu-Tung). All rights reserved.</p>
+            <p>Built for GitHub Pages · Clean Single-Page Resume</p>
+        </div>
+    </footer>
+
+    <!-- 專案細節彈窗 (Modal) -->
+    <div id="project-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+        <!-- 背景遮罩 -->
+        <div onclick="closeModal()" class="modal-backdrop absolute inset-0 bg-slate-900/40 backdrop-blur-xs opacity-0" id="modal-backdrop"></div>
+        
+        <!-- 彈窗內容 -->
+        <div id="modal-content" class="modal-content relative w-full max-w-lg rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden opacity-0 scale-95">
+            <div class="p-6 sm:p-7">
+                <div class="flex items-start justify-between gap-4 mb-4">
+                    <div>
+                        <span id="modal-tag" class="inline-block px-2.5 py-1 rounded-md bg-blue-50 text-brand text-[11px] font-semibold mb-2"></span>
+                        <h3 id="modal-title" class="text-lg sm:text-xl font-bold text-slate-900"></h3>
+                    </div>
+                    <button onclick="closeModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors cursor-pointer" aria-label="關閉視窗">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                
+                <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed mb-5"></p>
+                
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-100 mb-5">
+                    <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2.5">專案重點與收穫</h4>
+                    <ul id="modal-points" class="space-y-2 text-xs sm:text-sm text-slate-600 list-disc list-inside"></ul>
+                </div>
+
+                <div class="flex justify-end">
+                    <button onclick="closeModal()" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs sm:text-sm font-medium hover:bg-brand transition-colors cursor-pointer">
+                        關閉
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 複製成功提示 Toast -->
+    <div id="toast" class="no-print fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 translate-y-2">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+        <span>已複製 Email 到剪貼簿！</span>
+    </div>
+
+    <!-- JavaScript 互動邏輯 -->
+    <script>
+        // 初始化 Lucide 圖示
+        lucide.createIcons();
+
+        // 手機版選單切換
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 專案細節資料
+        const projectDetails = {
+            'proj-1': {
+                tag: '數位行銷規劃',
+                title: '自媒體行銷與網路變現藍圖',
+                desc: '從零開始規劃自媒體經營架構，結合受眾痛點與市場趨勢，設計可落地的內容產製與商業變現路徑。',
+                points: [
+                    '明確界定目標受眾（TA）與差異化內容定位，建立一致的品牌價值主張。',
+                    '設計「曝光 → 互動 → 信任 → 轉換」四階段流量漏斗與對應內容形式。',
+                    '規劃多元變現模式（業配合作、聯盟行銷、數位產品與知識服務），降低單一收入風險。'
+                ]
+            },
+            'proj-2': {
+                tag: '電商與商業模式',
+                title: 'IKEA Buy Back & Resale 循環經濟電商分析',
+                desc: '深入剖析 IKEA 家具回購與再售服務的運作邏輯，探討大型零售商如何在商業獲利與環境永續間取得平衡。',
+                points: [
+                    '拆解線上估價、實體檢驗、回收折價與二手區再售的端對端服務流程。',
+                    '分析顧客誘因設計如何提升品牌忠誠度與門市回訪率。',
+                    '評估逆向物流成本、品管標準化挑戰與 ESG 品牌形象加值效益。'
+                ]
+            },
+            'proj-3': {
+                tag: 'ESG 永續研究',
+                title: '元太科技（E Ink）2024 永續策略研究',
+                desc: '以電子紙大廠元太科技為研究對象，檢視其 2024 年永續策略與企業核心競爭力、財務表現之間的關聯性。',
+                points: [
+                    '盤點電子紙低碳特性如何協助零售與教育客戶達成減碳目標。',
+                    '分析綠色供應鏈管理、夥伴協作與客戶關係維護的關鍵做法。',
+                    '連結 ESG 評級表現與長期營收成長，理解永續轉型如何成為企業護城河。'
+                ]
+            },
+            'proj-4': {
+                tag: '數據分析實作',
+                title: '財務報表與數據視覺化實作',
+                desc: '結合財務會計基礎與商業智慧（BI）工具，將原始數字轉化為直覺、易讀的決策支援圖表。',
+                points: [
+                    '進行綜合損益表跨期比較分析，檢視營收結構、毛利率與營業費用變化。',
+                    '使用 Power BI Desktop 執行年度收入數據清洗、分組、排序與指標計算。',
+                    '設計清晰的互動式視覺化儀表板，讓非技術背景讀者也能快速掌握數據重點。'
+                ]
+            },
+            'proj-5': {
+                tag: '閱讀反思與社會觀察',
+                title: '行為經濟學與社會觀察（閱讀與影評）',
+                desc: '透過經濟學經典書籍與動畫電影的跨文本分析，培養對人性動機、溝通障礙與社會偏見的敏銳洞察力。',
+                points: [
+                    '《蘋果橘子經濟學》閱讀反思：探討誘因機制、資訊不對稱如何驅動真實世界的決策行為。',
+                    '《動物方城市 2》影評剖析：分析角色互動中的溝通誤解、標籤化現象與破除刻板印象的關鍵。',
+                    '將社會心理與行為經濟概念連結至日常團隊協作與行銷溝通場景。'
+                ]
+            }
+        };
+
+        // 彈窗控制
+        const modal = document.getElementById('project-modal');
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        const modalContent = document.getElementById('modal-content');
+        const modalTag = document.getElementById('modal-tag');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc');
+        const modalPoints = document.getElementById('modal-points');
+
+        function openModal(id) {
+            const data = projectDetails[id];
+            if (!data) return;
+
+            modalTag.textContent = data.tag;
+            modalTitle.textContent = data.title;
+            modalDesc.textContent = data.desc;
+            modalPoints.innerHTML = data.points.map(pt => `<li>${pt}</li>`).join('');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+
+            // 觸發進入動畫
+            requestAnimationFrame(() => {
+                modalBackdrop.classList.remove('opacity-0');
+                modalContent.classList.remove('opacity-0', 'scale-95');
+                modalContent.classList.add('opacity-100', 'scale-100');
+            });
+        }
+
+        function closeModal() {
+            modalBackdrop.classList.add('opacity-0');
+            modalContent.classList.remove('opacity-100', 'scale-100');
+            modalContent.classList.add('opacity-0', 'scale-95');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }, 200);
+        }
+
+        // 按下 ESC 鍵關閉彈窗
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        // 一鍵複製 Email (使用相容性最高的 execCommand 備援機制)
+        function copyEmail() {
+            const email = document.getElementById('email-text').textContent.trim();
+            const copyBtnLabel = document.getElementById('copy-btn-label');
+
+            const textArea = document.createElement('textarea');
+            textArea.value = email;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast();
+                copyBtnLabel.textContent = '已複製！';
+                setTimeout(() => {
+                    copyBtnLabel.textContent = '一鍵複製 Email';
+                }, 2000);
+            } catch (err) {
+                console.error('複製失敗:', err);
+            } finally {
+                document.body.removeChild(textArea);
+            }
+        }
+
+        // 顯示 Toast 提示
+        let toastTimer;
+        function showToast() {
+            const toast = document.getElementById('toast');
+            clearTimeout(toastTimer);
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-2');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
